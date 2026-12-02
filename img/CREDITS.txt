@@ -1,0 +1,21 @@
+Фото: Unsplash (unsplash.com), безкоштовна ліцензія Unsplash.
+30.11.2026: предмети вирізано з фону й поставлено на спільне сіре тло (640x800, WebP),
+щоб усі товари були в одному стилі.
+
+sneakers.webp    https://images.unsplash.com/photo-1600185365778-7875a359b924
+headphones.webp  https://images.unsplash.com/photo-1613040809024-b4ef7ba99bc3
+tumbler.webp     https://images.unsplash.com/photo-1581157019452-2b854e1a020a
+smartwatch.webp  https://images.unsplash.com/photo-1642101373432-a9c683c34902
+                 (замінено 01.12.2026: попереднє фото photo-1660844817855-3ecc7ef21f12 мало розмитий ремінець і вирізалось нечисто)
+bag.webp         https://images.unsplash.com/photo-1605733513597-a8f8341084e6
+backpack.webp    https://images.unsplash.com/photo-1553062407-98eeb64c6a62
+olena.webp       https://images.unsplash.com/photo-1745434159123-5b99b94206ca
+                 (портрет для вигаданого відгуку, людина на фото до сервісу стосунку не має)
+
+Лінійні малюнки товарів obj-*.svg (навушники, смарт-годинник, кросівок, рюкзак, сумка, термочашка, футболка):
+надані Артемом Малим 30.11.2026. Для сторінки полотно обрізано до малюнка, координати округлено.
+На чотирьох малюнках є чужі знаки: Nike (кросівок), Wilson (рюкзак), YETI (термочашка),
+NEBBIA (футболка, дрібний напис на грудях).
+
+Дрібні іконки (конверт, лапки, ярлик, зірочка): Phosphor Icons, phosphoricons.com, ліцензія MIT.
+Текст ліцензії: ../licenses/phosphor-icons-MIT.txt
