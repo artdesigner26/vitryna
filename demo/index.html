@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Сторінка темна за задумом: без цієї позначки вбудовані браузери застосунків перефарбовують її самі -->
+<meta name="color-scheme" content="dark">
+<title>Вітрина — ШІ-мерчандайзер для інтернет-магазину</title>
+<meta name="description" content="Вітрина сама розкладає товари, оновлює ціни й банери так, щоб інтернет-магазин продавав більше. Концепт-лендинг.">
+<!--og-->
+<link rel="canonical" href="https://artdesigner26.github.io/vitryna/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://artdesigner26.github.io/vitryna/demo/">
+<meta property="og:site_name" content="Вітрина">
+<meta property="og:title" content="Вітрина. ШІ-мерчандайзер для інтернет-магазину">
+<meta property="og:description" content="Концепт-лендинг для портфоліо. Дизайн і верстка: Артем Малий.">
+<meta property="og:image" content="https://artdesigner26.github.io/vitryna/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--/og-->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0B10'/%3E%3Cg transform='rotate(-8 16 16)'%3E%3Crect x='7' y='7' width='8' height='8' rx='2.2' fill='%23F4F4F8'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2.2' fill='%23C8FF4D'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2.2' fill='%23F4F4F8'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2.2' fill='%23F4F4F8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@1,700;1,800;1,900&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти до змісту</a>
+
+<!-- Дрібні іконки (конверт, лапки, ярлик, зірочка): Phosphor Icons, ліцензія MIT. Малюнки товарів лежать у img/obj-*.svg -->
+<svg class="sprite" aria-hidden="true" focusable="false"><!--sprite-->
+<symbol id="i-envelope" viewBox="0 0 256 256"><path vector-effect="non-scaling-stroke" d="M32,96V200a8,8,0,0,0,8,8H216a8,8,0,0,0,8-8V96L128,32Z"/><line vector-effect="non-scaling-stroke" x1="110.55" y1="152" x2="34.47" y2="205.74"/><line vector-effect="non-scaling-stroke" x1="221.53" y1="205.74" x2="145.45" y2="152"/><polyline vector-effect="non-scaling-stroke" points="224 96 145.46 152 110.55 152 32 96"/></symbol>
+<symbol id="i-quotes" viewBox="0 0 256 256"><path vector-effect="non-scaling-stroke" d="M108,144H40a8,8,0,0,1-8-8V72a8,8,0,0,1,8-8h60a8,8,0,0,1,8,8v88a40,40,0,0,1-40,40"/><path vector-effect="non-scaling-stroke" d="M224,144H156a8,8,0,0,1-8-8V72a8,8,0,0,1,8-8h60a8,8,0,0,1,8,8v88a40,40,0,0,1-40,40"/></symbol>
+<symbol id="i-tag" viewBox="0 0 256 256"><path vector-effect="non-scaling-stroke" d="M42.34,138.34A8,8,0,0,1,40,132.69V40h92.69a8,8,0,0,1,5.65,2.34l99.32,99.32a8,8,0,0,1,0,11.31L153,237.66a8,8,0,0,1-11.31,0Z"/><circle vector-effect="non-scaling-stroke" cx="84" cy="84" r="12"/></symbol>
+<symbol id="i-star" viewBox="0 0 256 256"><path vector-effect="non-scaling-stroke" d="M159.82,159.82l-24.34,66.94a8,8,0,0,1-15,0L96.18,159.82,29.24,135.48a8,8,0,0,1,0-15L96.18,96.18l24.34-66.94a8,8,0,0,1,15,0l24.34,66.94,66.94,24.34a8,8,0,0,1,0,15Z"/></symbol>
+<!--/sprite--></svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="Вітрина, на початок">
+      <span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Вітрина
+    </a>
+    <nav class="nav__links" id="menu" aria-label="Головне меню">
+      <!-- Зірочки видно лише у відкритому меню на телефоні та планшеті -->
+      <a href="#features">Можливості<svg class="ico nav__star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></a>
+      <a href="#how">Як це працює<svg class="ico nav__star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></a>
+      <a href="#pricing">Ціни<svg class="ico nav__star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></a>
+      <a href="#faq">Питання<svg class="ico nav__star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--soft" href="#start">Увійти</a>
+      <a class="btn btn--lime" href="#start">Спробувати 14 днів</a>
+    </div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Відкрити меню"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap hero__in">
+      <p class="eyebrow"><span class="pulse"></span>ШІ-мерчандайзер для інтернет-магазину</p>
+      <h1>Магазин, який сам знає,<br> що <em class="mark">поставити на вітрину</em></h1>
+      <p class="lead">Вітрина щодня переставляє товари, оновлює ціни й показує кожному покупцеві свій банер. Ви бачите результат у виторгу, а не в налаштуваннях.</p>
+      <div class="hero__actions">
+        <a class="btn btn--lime btn--lg" href="#start">Спробувати 14 днів безкоштовно<svg class="arr" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        <a class="btn btn--line btn--lg" href="#how">Як це працює<svg class="arr" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+      </div>
+      <!-- Кросівок живе поруч із перевагами: на великому екрані стоїть ліворуч від тексту, на телефоні праворуч від списку -->
+      <div class="hero__foot">
+        <ul class="hero__notes">
+          <li>Без картки</li><li>Підключення за 10 хвилин</li><li>Скасування в один клік</li>
+        </ul>
+        <div class="hero__kick" aria-hidden="true">
+          <img class="obj deco deco--sneaker" src="../img/obj-sneaker.svg" width="1269" height="1109" alt="">
+          <svg class="ico deco deco--star-a"><use href="#i-star"/></svg>
+        </div>
+      </div>
+      <div class="hero__deco" aria-hidden="true">
+        <img class="obj deco deco--headphones" src="../img/obj-headphones.svg" width="986" height="1069" alt="">
+        <svg class="ico deco deco--star-b"><use href="#i-star"/></svg>
+      </div>
+    </div>
+
+    <div class="wrap stage" id="stage" aria-hidden="true">
+      <div class="board">
+        <div class="board__bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="board__title">Головна сторінка</span>
+          <span class="live"><i></i>наживо</span>
+        </div>
+        <div class="board__grid" id="grid">
+          <article class="tile"><span class="tag">Хіт</span><img class="tile__img" src="../img/sneakers.webp" width="640" height="800" alt=""><div class="tile__meta"><b>Кросівки Run 2</b><span class="mono">3 490 ₴</span></div></article>
+          <article class="tile"><span class="tag tag--sale">−15%</span><img class="tile__img" src="../img/headphones.webp" width="640" height="800" alt=""><div class="tile__meta"><b>Навушники Pulse</b><span class="mono">1 990 ₴</span></div></article>
+          <article class="tile"><img class="tile__img" src="../img/tumbler.webp" width="640" height="800" alt=""><div class="tile__meta"><b>Термочашка 0,6</b><span class="mono">890 ₴</span></div></article>
+          <article class="tile"><span class="tag tag--new">Новинка</span><img class="tile__img" src="../img/smartwatch.webp" width="640" height="800" alt=""><div class="tile__meta"><b>Годинник Loop</b><span class="mono">5 200 ₴</span></div></article>
+          <article class="tile"><img class="tile__img" src="../img/bag.webp" width="640" height="800" alt=""><div class="tile__meta"><b>Сумка Daily</b><span class="mono">1 450 ₴</span></div></article>
+          <article class="tile"><img class="tile__img" src="../img/backpack.webp" width="640" height="800" alt=""><div class="tile__meta"><b>Рюкзак City</b><span class="mono">2 190 ₴</span></div></article>
+        </div>
+        <div class="ai">
+          <span class="ai__spark"></span>
+          <p><b>ШІ переставив 4 товари</b> за ранковими покупками</p>
+          <span class="ai__gain">+12% кліків</span>
+        </div>
+      </div>
+
+      <div class="float float--rev" data-depth="18">
+        <span class="float__label">Виторг сьогодні</span>
+        <b>84 320 ₴</b>
+        <span class="up">▲ 18% до вчора</span>
+        <svg viewBox="0 0 160 44" fill="none"><path d="M2 36c14-2 18-14 30-13s14 12 26 9 14-22 28-21 16 13 28 9 16-14 44-17" stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="0"><stop stop-color="#8B7BFF"/><stop offset="1" stop-color="#C8FF4D"/></linearGradient></defs></svg>
+      </div>
+      <div class="float float--price" data-depth="-14">
+        <span class="float__label">Ціну оновлено</span>
+        <span class="price-row"><s class="mono">2 199 ₴</s><b>1 990 ₴</b></span>
+        <span class="float__hint">Навушники Pulse · маржа 24%</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <p class="sr">Підключається до магазину на Shopify, WooCommerce, Хорошоп, OpenCart, Prom.ua і власному рушії через API.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group"><span class="marquee__lead">Підключається до</span><i></i><span>Shopify</span><i></i><span>WooCommerce</span><i></i><span>Хорошоп</span><i></i><span>OpenCart</span><i></i><span>Prom.ua</span><i></i><span>Власний рушій через API</span><i></i></div>
+        <div class="marquee__group"><span class="marquee__lead">Підключається до</span><i></i><span>Shopify</span><i></i><span>WooCommerce</span><i></i><span>Хорошоп</span><i></i><span>OpenCart</span><i></i><span>Prom.ua</span><i></i><span>Власний рушій через API</span><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="head head--art reveal">
+        <p class="kicker">Можливості</p>
+        <h2>Шість справ, які забирають ваш день. <em>Тепер їх робить Вітрина</em></h2>
+      </header>
+      <div class="head__deco" aria-hidden="true">
+        <img class="obj" src="../img/obj-bag.svg" width="1060" height="881" alt="" loading="lazy">
+        <svg class="ico"><use href="#i-star"/></svg>
+      </div>
+
+      <div class="bento">
+        <article class="card card--wide reveal">
+          <div class="card__text">
+            <h3>Розумна вітрина</h3>
+            <p>Товари на головній і в категоріях міняються місцями самі: вище стає те, що сьогодні купують і що є на складі.</p>
+          </div>
+          <div class="viz viz--sort">
+            <img src="../img/backpack.webp" width="640" height="800" alt="" loading="lazy">
+            <img class="is-down" src="../img/tumbler.webp" width="640" height="800" alt="" loading="lazy">
+            <img src="../img/bag.webp" width="640" height="800" alt="" loading="lazy">
+            <img src="../img/smartwatch.webp" width="640" height="800" alt="" loading="lazy">
+            <img class="is-up" src="../img/sneakers.webp" width="640" height="800" alt="" loading="lazy">
+            <img src="../img/headphones.webp" width="640" height="800" alt="" loading="lazy">
+            <span class="viz__note mono">2 ↔ 5</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>Динамічні ціни</h3>
+          <p>Ціна рухається в межах, які задали ви, і ніколи не опускається нижче вашої маржі.</p>
+          <div class="viz viz--price" style="--x:49%">
+            <div class="pick">
+              <img src="../img/headphones.webp" width="640" height="800" alt="" loading="lazy">
+              <div><b>Навушники Pulse</b><span>маржа 24% · мін. 18%</span></div>
+              <em>у межах</em>
+            </div>
+            <ul class="moves mono" aria-label="Зміни ціни за сьогодні">
+              <li><span>09:12</span>1 890 ₴</li>
+              <li><span>13:40</span>2 090 ₴</li>
+              <li class="is-now"><span>18:05</span>1 990 ₴</li>
+            </ul>
+            <div class="range"><i></i><b></b></div>
+            <div class="range__labels"><span>мін.<b>1 790 ₴</b></span><span>зараз<b>1 990 ₴</b></span><span>макс.<b>2 199 ₴</b></span></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>Прогноз попиту</h3>
+          <p>На два тижні вперед: що закінчиться, а що залежиться на складі.</p>
+          <div class="viz viz--forecast">
+            <div class="pick">
+              <img src="../img/tumbler.webp" width="640" height="800" alt="" loading="lazy">
+              <div><b>Термочашка 0,6</b><span>прогноз на 14 днів</span></div>
+              <em>▲ 40%</em>
+            </div>
+            <svg viewBox="0 0 320 120" fill="none" aria-hidden="true">
+              <path d="M0 96c30-4 44-36 78-34s40 30 72 22 34-46 62-50" stroke="#C8FF4D" stroke-width="3" stroke-linecap="round"/>
+              <path d="M212 34c26-4 44 10 62-4s28-18 46-22" stroke="#C8FF4D" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+              <path d="M0 96c30-4 44-36 78-34s40 30 72 22 34-46 62-50V120H0Z" fill="url(#g2)"/>
+              <circle cx="212" cy="34" r="6" fill="#0B0B10" stroke="#C8FF4D" stroke-width="3"/>
+              <defs><linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="120"><stop stop-color="#C8FF4D" stop-opacity=".22"/><stop offset="1" stop-color="#C8FF4D" stop-opacity="0"/></linearGradient></defs>
+            </svg>
+            <div class="axis mono" aria-hidden="true"><span>2 тижні тому</span><span>сьогодні</span><span>+14 днів</span></div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3>Банер для кожного</h3>
+          <p>Новачок бачить знижку на перше замовлення, постійний покупець бачить новинки.</p>
+          <ul class="viz viz--banners">
+            <li><img src="../img/sneakers.webp" width="640" height="800" alt="" loading="lazy"><span>Новачку</span><b>−10% на перше замовлення</b></li>
+            <li><img src="../img/smartwatch.webp" width="640" height="800" alt="" loading="lazy"><span>Постійному</span><b>Нова колекція вже тут</b></li>
+            <li><img src="../img/bag.webp" width="640" height="800" alt="" loading="lazy"><span>Кинув кошик</span><b>Ваш кошик чекає</b></li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <h3>A/B-тести без розробника</h3>
+          <p>Дві версії блоку запускаються одним перемикачем. Переможця Вітрина лишає сама.</p>
+          <div class="viz viz--ab">
+            <div class="ab__top"><em>B перемагає</em><span><b>+48%</b>до конверсії</span></div>
+            <div class="ab__cols">
+              <div class="ab__col" style="--h:67%"><b>3,1%</b><i><span>A</span></i></div>
+              <div class="ab__col win" style="--h:100%"><b>4,6%</b><i><span>B</span></i></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--wide reveal">
+          <div class="card__text">
+            <div class="card__art" aria-hidden="true">
+              <svg class="ico"><use href="#i-envelope"/></svg>
+              <svg class="ico"><use href="#i-star"/></svg>
+            </div>
+            <h3>Звіт щопонеділка</h3>
+            <p>Один лист замість десяти таблиць: що продалось, що застрягло і три дії на тиждень.</p>
+          </div>
+          <ul class="viz viz--report">
+            <li><span class="mono">Пн 09:00</span><img src="../img/tumbler.webp" width="640" height="800" alt="" loading="lazy"><b>Підніміть «Термочашку 0,6»: попит зріс на 40%</b><em class="chip chip--up">▲ 40% попит</em></li>
+            <li><span class="mono">Пн 09:00</span><img src="../img/bag.webp" width="640" height="800" alt="" loading="lazy"><b>«Сумка Daily» закінчиться за 6 днів</b><em class="chip chip--warn">12 шт. на складі</em></li>
+            <li><span class="mono">Пн 09:00</span><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#i-tag"/></svg></span><b>Зніміть банер зимової колекції</b><em class="chip">CTR 0,4%</em></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="how">
+    <div class="wrap">
+      <header class="head head--art reveal">
+        <p class="kicker">Як це працює</p>
+        <h2>Від підключення до першого результату минає <em>тиждень</em></h2>
+      </header>
+      <div class="head__deco" aria-hidden="true">
+        <img class="obj" src="../img/obj-watch.svg" width="885" height="1027" alt="" loading="lazy">
+        <svg class="ico"><use href="#i-star"/></svg>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span class="steps__n">01</span><h3>Підключаєте магазин</h3><p>Готовий модуль для вашої платформи або API. Займає близько десяти хвилин, розробник не потрібен.</p></li>
+        <li class="reveal"><span class="steps__n">02</span><h3>ШІ вивчає покупки</h3><p>Сім днів Вітрина лише дивиться: що шукають, що кладуть у кошик і де йдуть із сайту.</p></li>
+        <li class="reveal"><span class="steps__n">03</span><h3>Вітрина оновлюється сама</h3><p>Ви задаєте межі цін і правила, решту вона робить щодня і звітує щопонеділка.</p></li>
+      </ol>
+
+      <div class="proof">
+        <div class="stat reveal"><b data-count="18" data-prefix="+" data-suffix="%">+18%</b><span>до середнього чека за перший квартал</span></div>
+        <div class="stat reveal"><b data-count="31" data-prefix="−" data-suffix="%">−31%</b><span>товарів, які лежать без продажів</span></div>
+        <div class="stat reveal"><b data-count="6" data-suffix=" год">6 год</b><span>на тиждень економить контент-менеджер</span></div>
+        <figure class="quote reveal">
+          <div class="quote__photo"><img src="../img/olena.webp" width="480" height="600" alt="" loading="lazy"></div>
+          <div class="quote__body">
+            <blockquote>«Раніше я щоп'ятниці вручну переставляла товари на головній. Тепер відкриваю звіт у понеділок і бачу, що вже зроблено».</blockquote>
+            <figcaption><b>Олена К.</b><span>власниця магазину товарів для дому</span></figcaption>
+          </div>
+          <svg class="ico quote__mark" aria-hidden="true"><use href="#i-quotes"/></svg>
+          <svg class="ico quote__star" aria-hidden="true"><use href="#i-star"/></svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <header class="head head--row reveal">
+        <div>
+          <p class="kicker">Ціни</p>
+          <h2>Платите за розмір каталогу, <em>а не за кількість функцій</em></h2>
+        </div>
+        <div class="toggle" role="group" aria-label="Період оплати">
+          <button type="button" class="is-on" data-period="month" aria-pressed="true">Щомісяця</button>
+          <button type="button" data-period="year" aria-pressed="false">Щороку <span>−20%</span></button>
+        </div>
+      </header>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>Старт</h3>
+          <p class="plan__for">До 500 товарів</p>
+          <p class="plan__price"><b data-month="990" data-year="790">990</b><span>₴ / міс</span></p>
+          <ul><li>Розумна вітрина</li><li>Звіт щопонеділка</li><li>1 магазин</li></ul>
+          <a class="btn btn--line" href="#start">Почати<svg class="arr" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        </article>
+        <article class="plan plan--hot reveal">
+          <span class="plan__badge">Обирають найчастіше</span>
+          <h3>Ріст</h3>
+          <p class="plan__for">До 5 000 товарів</p>
+          <p class="plan__price"><b data-month="2 490" data-year="1 990">2 490</b><span>₴ / міс</span></p>
+          <ul><li>Усе зі «Старту»</li><li>Динамічні ціни та прогноз попиту</li><li>Банери й A/B-тести</li><li>3 магазини</li></ul>
+          <a class="btn btn--ink" href="#start">Спробувати 14 днів<svg class="arr" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        </article>
+        <article class="plan reveal">
+          <h3>Мережа</h3>
+          <p class="plan__for">Від 5 000 товарів</p>
+          <p class="plan__price"><b>За запитом</b></p>
+          <ul><li>Усе з «Росту»</li><li>Особистий менеджер</li><li>Інтеграція з вашою ERP</li></ul>
+          <a class="btn btn--line" href="#start">Написати нам<svg class="arr" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="faq">
+    <div class="wrap faq">
+      <header class="head reveal">
+        <p class="kicker">Питання</p>
+        <h2>Коротко про те, що питають <em>до старту</em></h2>
+        <div class="faq__art" aria-hidden="true">
+          <img class="obj" src="../img/obj-backpack.svg" width="642" height="1020" alt="" loading="lazy">
+          <svg class="ico"><use href="#i-star"/></svg>
+        </div>
+      </header>
+      <div class="faq__list reveal">
+        <details open><summary>Вітрина сама міняє ціни? А якщо вона помилиться?</summary><p>Ціна рухається лише в межах, які задали ви: мінімум, максимум і маржа. Будь-яку зміну можна відкотити одним кліком, а перші два тижні Вітрина тільки радить.</p></details>
+        <details><summary>Чи потрібен розробник?</summary><p>Для Shopify, WooCommerce, Хорошопу та OpenCart є готові модулі. Для власного рушія знадобиться розробник на один-два дні.</p></details>
+        <details><summary>Що з даними покупців?</summary><p>Вітрина бачить лише знеособлені дії: перегляди, кошики й замовлення. Імена, телефони та адреси до неї не потрапляють.</p></details>
+        <details><summary>Коли буде видно результат?</summary><p>Перший тиждень іде на навчання. Перші зміни у виторгу зазвичай видно на третьому-четвертому тижні.</p></details>
+        <details><summary>Можна скасувати підписку?</summary><p>Так, у будь-який день, прямо в кабінеті. Вітрина поверне магазин до того вигляду, який був до підключення.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div class="aurora aurora--cta" aria-hidden="true"><i></i><i></i></div>
+        <div class="cta__deco" aria-hidden="true">
+          <img class="obj obj--tumbler" src="../img/obj-tumbler.svg" width="666" height="1069" alt="" loading="lazy">
+          <img class="obj obj--tshirt" src="../img/obj-tshirt.svg" width="1101" height="1208" alt="" loading="lazy">
+        </div>
+        <h2>Покажіть свою вітрину ШІ.<br><em class="mark">Перші 14 днів безкоштовно</em></h2>
+        <form class="cta__form" id="form" novalidate>
+          <div class="field">
+            <label class="sr" for="email">Електронна пошта</label>
+            <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@shop.ua" aria-describedby="msg" required>
+            <button class="btn btn--lime" type="submit">Отримати доступ<svg class="arr" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7h24M19 1l6 6-6 6"/></svg></button>
+          </div>
+          <p class="cta__msg" id="msg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="cta__small">Без картки. Лист із доступом приходить за хвилину.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <a class="logo" href="#top"><span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Вітрина</a>
+    <nav aria-label="Нижнє меню"><a href="#features">Можливості</a><a href="#pricing">Ціни</a><a href="#faq">Питання</a></nav>
+    <p class="foot__note">Концепт-проєкт для портфоліо. Бренд, відгук і цифри вигадані. Фото: Unsplash. Іконки: Phosphor Icons. Дизайн і верстка: Артем Малий.</p>
+  </div>
+  <p class="foot__mark" aria-hidden="true">Вітрина</p>
+</footer>
+
+<script src="../app.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
